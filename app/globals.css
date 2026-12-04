@@ -116,7 +116,10 @@ body {
   border-radius: 8px;
 }
 
-/* ---------- Shared bits ---------- */
+/* ---------- Shared bits ----------
+   In the components layer so Tailwind utilities (hidden, sm:inline-flex, !px-4 ...) can override them. */
+@layer components {
+
 .wrap {
   width: 100%;
   max-width: 1240px;
@@ -200,6 +203,8 @@ body {
 
 .mono {
   font-family: var(--font-jetbrains), monospace;
+}
+
 }
 
 .grain::after {

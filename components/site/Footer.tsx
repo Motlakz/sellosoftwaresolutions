@@ -1,9 +1,10 @@
 "use client";
 
 import { COPY, ORG, PERSON, SOCIALS } from "@/lib/content";
-import { ArrowUpIcon } from "@/lib/icons";
+import { CaretUpIcon } from "@/lib/icons";
 import { ModeToggle } from "./Nav";
 import { useMode } from "./Portfolio";
+import BrandMark from "./BrandMark";
 
 export default function Footer() {
   const { mode } = useMode();
@@ -14,6 +15,7 @@ export default function Footer() {
       <div className="wrap">
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
           <div className="max-w-sm">
+            <BrandMark mode={mode} size={44} className="mb-5" />
             <p className="text-pretty text-muted">
               {mode === "me" ? (
                 <>
@@ -49,13 +51,13 @@ export default function Footer() {
         aria-hidden
         className="mt-16 select-none text-center font-display text-[clamp(96px,26vw,380px)] font-bold leading-[0.78] tracking-[-0.07em] text-transparent transition-colors duration-700 [-webkit-text-stroke:1.5px_var(--line)] hover:text-tint"
       >
-        Sello
+        {mode === "me" ? "Motlakz" : "Sello"}
       </div>
 
       <div className="wrap flex flex-wrap items-center justify-between gap-3 border-t border-line py-4 text-sm text-muted">
         <span>© 2026 {mode === "me" ? PERSON.name : ORG.name}</span>
         <a href="#top" className="link-draw inline-flex min-h-11 items-center gap-1.5">
-          Back to top <ArrowUpIcon size={14} weight="bold" />
+          <CaretUpIcon size={14} weight="bold" /> Back to top
         </a>
       </div>
     </footer>

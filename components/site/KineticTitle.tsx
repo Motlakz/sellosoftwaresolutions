@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 
 /*
@@ -14,10 +14,18 @@ const rand = (i: number, salt: number) => {
   return x - Math.floor(x);
 };
 
-function Letter({ ch, i, p }: { ch: string; i: number; p: MotionValue<number> }) {
+// Scatter shrinks on small screens so letters never fly past the edges. Full scatter on the server.
+const subscribe = (cb: () => void) => {
+  window.addEventListener("resize", cb);
+  return () => window.removeEventListener("resize", cb);
+};
+const ampNow = () => (window.innerWidth < 640 ? 0.35 : window.innerWidth < 1024 ? 0.65 : 1);
+const useAmp = () => useSyncExternalStore(subscribe, ampNow, () => 1);
+
+function Letter({ ch, i, p, amp }: { ch: string; i: number; p: MotionValue<number>; amp: number }) {
   // Rounded so the server and the browser render identical transforms (Math.sin differs in the last bits).
-  const dx = Math.round((rand(i, 1) - 0.5) * 220);
-  const dy = Math.round((rand(i, 2) - 0.5) * 160);
+  const dx = Math.round((rand(i, 1) - 0.5) * 220 * amp);
+  const dy = Math.round((rand(i, 2) - 0.5) * 160 * amp);
   const r = Math.round((rand(i, 3) - 0.5) * 120);
   // stagger: each letter lands a little after the last
   const start = Math.min(0.5, (i % 24) * 0.018);
@@ -35,6 +43,7 @@ function Letter({ ch, i, p }: { ch: string; i: number; p: MotionValue<number> })
 export default function KineticTitle({ text, className = "" }: { text: string; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const reduce = useReducedMotion();
+  const amp = useAmp();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.98", "start 0.45"] });
   const p = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.4 });
   if (reduce) return <span className={className}>{text}</span>;
@@ -45,7 +54,7 @@ export default function KineticTitle({ text, className = "" }: { text: string; c
       {text.split(" ").map((word, w) => (
         <span key={w} className="inline-block whitespace-nowrap" aria-hidden>
           {Array.from(word).map((ch) => (
-            <Letter key={n} ch={ch} i={n++} p={p} />
+            <Letter key={n} ch={ch} i={n++} p={p} amp={amp} />
           ))}
           {w < text.split(" ").length - 1 && <span className="inline-block">&nbsp;</span>}
         </span>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CATALOGUE, SECTORS } from "@/lib/content";
-import { ArrowUpRightIcon } from "@/lib/icons";
+import { GlobeSimpleIcon } from "@/lib/icons";
 import SectionHead from "../SectionHead";
 import AppIcon from "../AppIcon";
 
@@ -71,7 +71,7 @@ export default function Catalogue() {
                           </span>
                         </div>
                         <span className="grid size-10 shrink-0 place-items-center rounded-full border border-line transition-all duration-300 group-hover:border-transparent group-hover:bg-accent group-hover:text-accent-ink">
-                          <ArrowUpRightIcon size={16} weight="bold" />
+                          <GlobeSimpleIcon size={17} weight="duotone" />
                         </span>
                       </a>
                     </motion.li>

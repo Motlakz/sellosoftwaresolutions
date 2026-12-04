@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTicker } from "@/lib/hooks";
 import { MOBILE_APPS, type MobileApp } from "@/lib/content";
 import {
-  ArrowUpRightIcon,
+  GlobeSimpleIcon,
   CheckIcon,
   FireIcon,
   ForkKnifeIcon,
@@ -239,7 +239,7 @@ function Card({ a, className = "" }: { a: MobileApp; className?: string }) {
         className="mt-3 inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full text-[13px] font-semibold transition-transform duration-300 hover:-translate-y-0.5 active:scale-95"
         style={{ background: a.brand.ink, color: a.brand.bg }}
       >
-        Visit {a.url.replace("https://", "")} <ArrowUpRightIcon size={14} weight="bold" />
+        <GlobeSimpleIcon size={14} weight="duotone" /> Visit {a.url.replace("https://", "")}
       </a>
     </article>
   );

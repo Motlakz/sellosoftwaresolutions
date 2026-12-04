@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { COPY, ORG, PERSON, type Mode } from "@/lib/content";
 import { BriefcaseIcon, MoonStarsIcon, SunIcon, UserIcon } from "@/lib/icons";
 import { useMode } from "./Portfolio";
+import BrandMark from "./BrandMark";
 
 const LABELS: Record<Mode, string> = { me: "Me", studio: "Studio" };
 
@@ -101,11 +102,8 @@ export default function Nav() {
         }`}
       >
         <a href="#top" className="group flex min-h-11 items-center gap-2.5 font-display text-lg font-semibold tracking-tight">
-          <span
-            aria-hidden
-            className="relative grid size-7 place-items-center overflow-hidden rounded-full bg-accent text-[11px] font-bold text-accent-ink transition-transform duration-500 ease-spring group-hover:rotate-[20deg]"
-          >
-            {mode === "me" ? PERSON.initials : "S"}
+          <span aria-hidden className="grid place-items-center transition-transform duration-500 ease-spring group-hover:-rotate-12 group-hover:scale-110">
+            <BrandMark mode={mode} size={30} />
           </span>
           <span className="hidden sm:inline">{mode === "me" ? PERSON.first : ORG.short}</span>
         </a>

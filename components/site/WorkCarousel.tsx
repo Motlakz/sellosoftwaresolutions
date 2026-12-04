@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion, type PanInfo } from "motion/react";
 import { COPY, WEB_APPS } from "@/lib/content";
-import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CheckIcon } from "@/lib/icons";
+import { CaretLeftIcon, CaretRightIcon, CheckIcon, GlobeSimpleIcon } from "@/lib/icons";
 import SectionHead from "./SectionHead";
 import AppIcon from "./AppIcon";
 import LiveWidget from "./LiveWidgets";
@@ -75,12 +75,12 @@ export default function WorkCarousel() {
             <span className="font-display text-lg font-semibold tracking-tight">{app.name}</span>
           </div>
           <div className="flex items-center gap-3">
-            <span className="mono hidden text-xs text-muted md:inline">← → or swipe to flip</span>
+            <span className="mono hidden text-xs text-muted md:inline">Arrow keys or swipe to flip</span>
             <button type="button" onClick={() => go(i - 1, -1)} aria-label="Previous product" className="btn btn-ghost !size-12 !p-0">
-              <ArrowLeftIcon size={20} weight="bold" />
+              <CaretLeftIcon size={20} weight="bold" />
             </button>
             <button type="button" onClick={() => go(i + 1, 1)} aria-label="Next product" className="btn btn-primary !size-12 !p-0">
-              <ArrowRightIcon size={20} weight="bold" />
+              <CaretRightIcon size={20} weight="bold" />
             </button>
           </div>
         </div>
@@ -173,7 +173,7 @@ export default function WorkCarousel() {
                   style={{ background: b.accent, color: b.accentInk }}
                   onPointerDownCapture={(e) => e.stopPropagation()}
                 >
-                  Visit {app.host} <ArrowUpRightIcon size={18} weight="bold" className="arrow" />
+                  <GlobeSimpleIcon size={18} weight="duotone" /> Visit {app.host}
                 </a>
               </div>
 
@@ -227,7 +227,7 @@ export default function WorkCarousel() {
         </motion.div>
 
         {/* index strip */}
-        <div className="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-6" role="group" aria-label="Choose a product">
+        <div className="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-5 sm:overflow-visible sm:px-0" role="group" aria-label="Choose a product">
           {WEB_APPS.map((a, k) => {
             const on = k === i;
             return (
@@ -236,12 +236,12 @@ export default function WorkCarousel() {
                 type="button"
                 aria-pressed={on}
                 onClick={() => go(k)}
-                className={`group relative flex min-h-14 items-center gap-2.5 overflow-hidden rounded-2xl border px-3 py-2.5 text-left transition-all duration-300 hover:-translate-y-0.5 ${
+                className={`group relative flex min-h-14 shrink-0 items-center gap-2.5 overflow-hidden rounded-2xl border px-3 py-2.5 text-left transition-all duration-300 hover:-translate-y-0.5 ${
                   on ? "border-transparent bg-ink text-bg" : "border-line bg-surface text-ink hover:border-accent/40"
                 }`}
               >
                 <AppIcon src={a.icon} name={a.name} bg={a.brand.bg} fg={a.brand.accent} size={28} />
-                <span className="min-w-0 truncate text-[13px] font-medium">{a.name}</span>
+                <span className="min-w-0 whitespace-nowrap text-[13px] font-medium sm:truncate">{a.name}</span>
                 {on && (
                   <motion.span
                     key={`bar-${i}`}

@@ -2,7 +2,7 @@
 
 import Magnet from "@/components/reactbits/Magnet";
 import { COPY } from "@/lib/content";
-import { ArrowRightIcon, EnvelopeSimpleIcon } from "@/lib/icons";
+import { EnvelopeSimpleIcon } from "@/lib/icons";
 import { useMode } from "./Portfolio";
 
 /** One compact closing band with a single email button (the address itself is never shown). */
@@ -28,7 +28,6 @@ export default function Contact() {
               <Magnet padding={60} magnetStrength={4} maxOffset={14}>
                 <a href={`mailto:${c.email}`} className="btn bg-white !text-base text-accent-strong hover:bg-white/90">
                   <EnvelopeSimpleIcon size={20} weight="duotone" /> {c.emailLabel}
-                  <ArrowRightIcon size={18} weight="bold" className="arrow" />
                 </a>
               </Magnet>
             </div>

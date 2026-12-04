@@ -71,7 +71,7 @@ export const WEB_APPS: WebApp[] = [
       "Every change needs your approval, with a dry run first",
       "Publishes, then reads prices back from the store to verify",
     ],
-    stack: "Next.js · RevenueCat API · Vercel",
+    stack: "Next.js · RevenueCat · Neon · Cloudflare · Google Play & App Store Connect APIs",
     built: [
       "Built a purchasing-power pricing engine for App Store and Google Play subscriptions",
       "Pulled revenue from RevenueCat to report revenue and ROI per market",
@@ -119,7 +119,7 @@ export const WEB_APPS: WebApp[] = [
       "A second model checks every draft against store rules",
       "Ship an update in English and the other languages catch up",
     ],
-    stack: "Next.js · AI models · Google Play API",
+    stack: "Next.js · Neon · Cloudflare · Google Play API · AI models",
     built: [
       "Built a store-listing localisation tool for App Store and Google Play",
       "Paired it with Paywall Parity so pricing and listings move together",
@@ -405,7 +405,7 @@ export const TOOLBOX = [
   { group: "Data", items: ["PostgreSQL", "Neon", "Supabase", "Drizzle", "SQLite", "WatermelonDB", "Firestore"] },
   { group: "AI", items: ["Gemini", "OpenAI", "Anthropic", "Whisper", "provider failover", "cost-tiered routing", "Claude Code"] },
   { group: "Payments", items: ["DodoPayments", "Creem", "RevenueCat", "Stripe", "Paddle", "LemonSqueezy", "Razorpay", "Chargebee", "Shopify"] },
-  { group: "Cloud & infra", items: ["Vercel", "Render", "Firebase", "Docker", "Linux"] },
+  { group: "Cloud & infra", items: ["Vercel", "Cloudflare", "Render", "Firebase", "Docker", "Linux", "Google APIs"] },
   { group: "Support & delivery", items: ["HubSpot", "Jira", "LiveChat", "TeamworkDesk", "Gorgias", "Slack", "Zoom", "Git"] },
   { group: "Auth & security", items: ["JWT", "Clerk", "Firebase Auth", "better-auth", "AES-256-GCM", "token-bucket rate limiting", "PII-safe logging"] },
 ];
@@ -576,7 +576,7 @@ export const PROJECTS = [
   {
     name: "Paywall Parity",
     kind: "Regional pricing for app stores · web",
-    stack: ["Next.js", "RevenueCat"],
+    stack: ["Next.js", "RevenueCat", "Neon", "Cloudflare", "Google Play API", "App Store Connect API"],
     notes: [
       "Purchasing-power pricing for App Store and Google Play subscriptions, with revenue and ROI reporting.",
       "Used across my own apps to test regional pricing.",
@@ -594,7 +594,7 @@ export const PROJECTS = [
   {
     name: "GetLocalised",
     kind: "Store-listing localisation · web",
-    stack: ["Next.js"],
+    stack: ["Next.js", "Neon", "Cloudflare", "Google Play API"],
     notes: ["An App Store and Google Play listing localisation tool that pairs with Paywall Parity's regional pricing."],
   },
 ];

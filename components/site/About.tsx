@@ -28,7 +28,7 @@ function Experience() {
         <div className="mt-14 grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <LayoutGroup id="exp">
             <ol
-              className="relative flex flex-col gap-1 border-l border-line pl-4"
+              className="relative -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:border-l lg:border-line lg:px-0 lg:pb-0 lg:pl-4"
               onKeyDown={(ev) => {
                 if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
                   ev.preventDefault();
@@ -39,11 +39,11 @@ function Experience() {
               {EXPERIENCE.map((x, k) => {
                 const on = k === i;
                 return (
-                  <li key={x.role + x.org} className="relative">
+                  <li key={x.role + x.org} className="relative shrink-0 lg:shrink">
                     {on && (
                       <motion.span
                         layoutId="exp-dot"
-                        className="absolute -left-[21px] top-1/2 size-[11px] -translate-y-1/2 rounded-full bg-accent ring-4 ring-bg"
+                        className="absolute -left-[21px] top-1/2 hidden size-[11px] -translate-y-1/2 rounded-full bg-accent ring-4 ring-bg lg:block"
                         transition={{ type: "spring", stiffness: 420, damping: 32 }}
                       />
                     )}
@@ -51,7 +51,7 @@ function Experience() {
                       type="button"
                       aria-pressed={on}
                       onClick={() => pick(k)}
-                      className={`relative flex w-full items-center gap-4 rounded-2xl px-4 py-3.5 text-left transition-colors duration-300 ${on ? "text-ink" : "text-muted hover:bg-surface hover:text-ink"}`}
+                      className={`relative flex w-[232px] items-center gap-4 rounded-2xl border border-line px-4 py-3.5 text-left transition-colors duration-300 lg:w-full lg:border-transparent ${on ? "text-ink" : "text-muted hover:bg-surface hover:text-ink"}`}
                     >
                       {on && (
                         <motion.span layoutId="exp-bg" className="absolute inset-0 rounded-2xl border border-line bg-surface shadow-sm" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
@@ -61,7 +61,7 @@ function Experience() {
                         <span className="block font-display text-[17px] font-semibold tracking-tight">{x.role}</span>
                         <span className="block text-sm">{x.org}</span>
                       </span>
-                      <CaretRightIcon size={16} weight="bold" className={`relative transition-transform duration-300 ${on ? "translate-x-0.5 text-accent" : "opacity-40"}`} />
+                      <CaretRightIcon size={16} weight="bold" className={`relative hidden transition-transform duration-300 lg:block ${on ? "translate-x-0.5 text-accent" : "opacity-40"}`} />
                     </button>
                   </li>
                 );
@@ -218,6 +218,32 @@ function Board({ name, parts }: { name: string; parts: string[] }) {
 
 const SIGNAL_PARTS = ["Support tickets", "Feedback", "Feature requests", "Public roadmap"];
 
+/** Phones: the stack as readable chips with logos instead of a scaled-down board. */
+function PartsList({ parts }: { parts: string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-2 md:hidden">
+      {parts.map((part) => {
+        const m = brandMark(part);
+        return (
+          <li key={part} className="flex min-h-9 items-center gap-2 rounded-full border border-line bg-surface px-3 text-sm">
+            {m && "img" in m ? (
+              // eslint-disable-next-line @next/next/no-img-element -- tiny local brand icon
+              <img src={m.img} alt="" width={16} height={16} className="size-4 rounded object-contain" />
+            ) : m ? (
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden fill={`#${m.hex}`}>
+                <path d={m.path} />
+              </svg>
+            ) : (
+              <span className="size-2 rounded-full bg-accent" aria-hidden />
+            )}
+            {part}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 /* ---------- Build notes: open a project to see its board ---------- */
 function BuildNotes() {
   const [open, setOpen] = useState(0);
@@ -258,7 +284,10 @@ function BuildNotes() {
                             </li>
                           ))}
                         </ul>
-                        <Board name={pr.name} parts={parts} />
+                        <div className="hidden md:block">
+                          <Board name={pr.name} parts={parts} />
+                        </div>
+                        <PartsList parts={parts} />
                       </div>
                     </motion.div>
                   )}

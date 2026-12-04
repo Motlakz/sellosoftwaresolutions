@@ -139,9 +139,12 @@ export default function BlobHero({ variant = "blob", className = "" }: { variant
       renderer.setSize(w, h, false);
       cam.aspect = w / h;
       cam.updateProjectionMatrix();
+      // desktop: to the right of the copy; tablet: above it; phone: tucked into the top third
       const wide = w > 900;
-      blobGroup.position.set(wide ? 2.1 : 0, wide ? 0 : 1.35, 0);
-      blobGroup.scale.setScalar(wide ? 1 : 0.78);
+      const phone = w < 640;
+      // the visible width on a phone is only ~2.2 units, so the blob shrinks to sit whole and centred
+      blobGroup.position.set(wide ? 2.1 : 0, wide ? 0 : phone ? 1.3 : 1.15, 0);
+      blobGroup.scale.setScalar(wide ? 1 : phone ? 0.44 : 0.5);
     };
     const ro = new ResizeObserver(resize);
     ro.observe(el);

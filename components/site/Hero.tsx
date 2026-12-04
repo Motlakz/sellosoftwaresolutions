@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import ShinyText from "@/components/reactbits/ShinyText";
 import Magnet from "@/components/reactbits/Magnet";
 import { COPY, GAMES, PERSON, PRODUCT_COUNT } from "@/lib/content";
-import { ArrowDownIcon, ArrowRightIcon, HandTapIcon, MapPinIcon } from "@/lib/icons";
+import { EnvelopeSimpleIcon, HandTapIcon, MapPinIcon, RocketLaunchIcon, SquaresFourIcon } from "@/lib/icons";
 import { useMode } from "./Portfolio";
 
 // WebGL backgrounds only run in the browser.
@@ -73,12 +73,12 @@ function Actions() {
     <div className="flex flex-wrap items-center gap-3">
       <Magnet padding={60} magnetStrength={4} maxOffset={14}>
         <a href={c.primary.href} className="btn btn-primary">
-          {c.primary.label} <ArrowDownIcon size={18} weight="bold" className="arrow" />
+          <SquaresFourIcon size={18} weight="duotone" /> {c.primary.label}
         </a>
       </Magnet>
       <Magnet padding={60} magnetStrength={4} maxOffset={14}>
         <a href={c.secondary.href} className="btn btn-ghost">
-          {c.secondary.label} <ArrowRightIcon size={18} weight="bold" className="arrow" />
+          {mode === "me" ? <EnvelopeSimpleIcon size={18} weight="duotone" /> : <RocketLaunchIcon size={18} weight="duotone" />} {c.secondary.label}
         </a>
       </Magnet>
     </div>
@@ -88,7 +88,7 @@ function Actions() {
 function PersonalHero() {
   const c = COPY.me;
   return (
-    <section id="top" className="relative flex min-h-[100svh] items-center overflow-hidden pb-16 pt-28">
+    <section id="top" className="relative flex min-h-[100svh] items-end overflow-hidden pb-14 pt-28 sm:pb-16 lg:items-center">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_80%_40%,var(--tint),transparent_70%)]" />
 
       <div className="wrap pointer-events-none relative z-10">

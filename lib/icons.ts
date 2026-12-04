@@ -43,3 +43,7 @@ export { WindIcon } from "@phosphor-icons/react/dist/csr/Wind";
 export { CardsIcon } from "@phosphor-icons/react/dist/csr/Cards";
 export { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight";
 export { SealCheckIcon } from "@phosphor-icons/react/dist/csr/SealCheck";
+export { GlobeSimpleIcon } from "@phosphor-icons/react/dist/csr/GlobeSimple";
+export { SquaresFourIcon } from "@phosphor-icons/react/dist/csr/SquaresFour";
+export { CaretLeftIcon } from "@phosphor-icons/react/dist/csr/CaretLeft";
+export { CaretUpIcon } from "@phosphor-icons/react/dist/csr/CaretUp";

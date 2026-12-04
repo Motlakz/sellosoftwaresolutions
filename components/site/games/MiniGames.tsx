@@ -3,6 +3,14 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useIdleDemo } from "@/lib/hooks";
+import { TOKENS } from "@/lib/tokens";
+import { useMode } from "../Portfolio";
+
+/** The site's tokens for the current mode and theme, as real colour values for SVG. */
+function useGameTokens() {
+  const { mode, theme } = useMode();
+  return TOKENS[mode][theme];
+}
 
 /* Two tiny playable versions of the games. Hold to pour, release on the line. */
 
@@ -76,7 +84,7 @@ function HoldButton({
   );
 }
 
-function Toast({ msg, color }: { msg: string | null; color: string }) {
+function Toast({ msg, color, text }: { msg: string | null; color: string; text: string }) {
   return (
     <AnimatePresence>
       {msg && (
@@ -86,8 +94,8 @@ function Toast({ msg, color }: { msg: string | null; color: string }) {
           animate={{ y: 0, opacity: 1, scale: 1 }}
           exit={{ y: -14, opacity: 0 }}
           transition={{ type: "spring", stiffness: 500, damping: 22 }}
-          className="pointer-events-none absolute left-1/2 top-4 z-10 -translate-x-1/2 whitespace-nowrap rounded-full px-3.5 py-1.5 font-display text-sm font-bold text-white shadow-lg"
-          style={{ background: color }}
+          className="pointer-events-none absolute left-1/2 top-4 z-10 -translate-x-1/2 whitespace-nowrap rounded-full px-3.5 py-1.5 font-display text-sm font-bold shadow-lg"
+          style={{ background: color, color: text }}
           role="status"
         >
           {msg}
@@ -104,9 +112,11 @@ const FLAVOURS = [
   { name: "Lemon-lime", c: "#8ac926" },
   { name: "Grape", c: "#8338ec" },
 ];
-const SR = { bg: "#fff4e0", ink: "#1e2742", red: "#e23b54", cream: "#f7ede2", yellow: "#ffbe0b" };
 
 export function SlushRushGame() {
+  const t = useGameTokens();
+  // machine, counter and controls wear the site's palette; the slush keeps its flavours
+  const SR = { bg: t.surface, ink: t.ink, red: t.accent, cream: t.tint, yellow: t.accent2 };
   const ref = useRef<HTMLDivElement>(null);
   const [flavour, setFlavour] = useState(0);
   const [want, setWant] = useState(1);
@@ -149,10 +159,10 @@ export function SlushRushGame() {
   const level = Math.min(1, fill);
   return (
     <div ref={ref} {...bind} className="relative select-none" style={{ background: SR.bg, color: SR.ink }}>
-      <Toast msg={msg} color={SR.ink} />
+      <Toast msg={msg} color={t.accent} text={t.accentInk} />
       <svg viewBox="0 0 400 250" className="block w-full" aria-hidden>
         {/* sunburst */}
-        <g opacity=".35">
+        <g opacity=".12">
           {Array.from({ length: 14 }).map((_, k) => (
             <path key={k} d="M200 140 L-60 -40 L40 -80 Z" fill={SR.yellow} transform={`rotate(${k * 26} 200 140)`} />
           ))}
@@ -163,14 +173,14 @@ export function SlushRushGame() {
         ))}
         {/* machine */}
         <rect x="128" y="14" width="144" height="62" rx="16" fill={SR.cream} stroke={SR.ink} strokeWidth="3" />
-        <rect x="144" y="27" width="112" height="22" rx="11" fill={SR.ink} />
-        <text x="200" y="42.5" textAnchor="middle" fontSize="11" fontFamily="monospace" fill={SR.yellow} letterSpacing="2">
+        <rect x="144" y="27" width="112" height="22" rx="11" fill={t.accent} />
+        <text x="200" y="42.5" textAnchor="middle" fontSize="11" fontFamily="monospace" fill={t.accentInk} letterSpacing="2">
           SLUSH RUSH
         </text>
         <rect x="191" y="76" width="18" height="14" rx="3" fill={SR.ink} />
         <motion.g animate={{ rotate: hold ? 30 : 0 }} style={{ originX: "258px", originY: "56px" }} transition={{ type: "spring", stiffness: 300, damping: 16 }}>
           <rect x="254" y="52" width="46" height="8" rx="4" fill={SR.ink} />
-          <circle cx="302" cy="56" r="9" fill={SR.red} stroke={SR.ink} strokeWidth="2.5" />
+          <circle cx="302" cy="56" r="9" fill={t.accent2} stroke={SR.ink} strokeWidth="2.5" />
         </motion.g>
         {/* stream */}
         <motion.rect x="196" y="90" width="8" height="136" fill={col} animate={{ scaleY: hold ? 1 : 0 }} style={{ originY: "90px" }} transition={{ duration: 0.15 }} />
@@ -179,7 +189,7 @@ export function SlushRushGame() {
           <path d="M162 116 L238 116 L227 226 L173 226 Z" />
         </clipPath>
         <g clipPath="url(#sr-cup)">
-          <rect x="150" y="116" width="100" height="110" fill="#ffffff" opacity=".7" />
+          <rect x="150" y="116" width="100" height="110" fill={t.tint} opacity=".7" />
           <rect x="150" y={226 - 110 * level} width="100" height={110 * level + 2} fill={col} />
           {/* target band */}
           <rect x="150" y={226 - 110 * 0.95} width="100" height={110 * 0.23} fill={SR.ink} opacity=".08" />
@@ -189,7 +199,7 @@ export function SlushRushGame() {
         {fill > 1 && <ellipse cx="200" cy="228" rx="46" ry="5" fill={col} opacity=".8" />}
         {/* order ticket */}
         <g transform="translate(18 18)">
-          <rect width="92" height="64" rx="10" fill="#fff" stroke={SR.ink} strokeWidth="2.5" />
+          <rect width="92" height="64" rx="10" fill={t.surface} stroke={SR.ink} strokeWidth="2.5" />
           <text x="12" y="20" fontSize="10" fontFamily="monospace" fill={SR.ink}>
             ORDER
           </text>
@@ -202,7 +212,7 @@ export function SlushRushGame() {
           {score}
         </text>
       </svg>
-      <div className="flex flex-wrap items-center gap-2 border-t-[3px] p-3" style={{ borderColor: SR.ink }}>
+      <div className="flex flex-wrap items-center gap-2 border-t border-line p-3">
         {FLAVOURS.map((f, k) => (
           <button
             key={f.name}
@@ -210,9 +220,9 @@ export function SlushRushGame() {
             aria-pressed={flavour === k}
             onClick={() => setFlavour(k)}
             className="flex min-h-10 items-center gap-1.5 rounded-full border-2 px-3 text-xs font-bold transition-transform active:scale-95"
-            style={{ borderColor: SR.ink, background: flavour === k ? f.c : "#fff", color: flavour === k ? "#fff" : SR.ink }}
+            style={{ borderColor: flavour === k ? f.c : t.tint, background: flavour === k ? f.c : t.surface, color: flavour === k ? "#fff" : SR.ink }}
           >
-            <span className="size-2.5 rounded-full" style={{ background: f.c, outline: "1.5px solid #fff" }} />
+            <span className="size-2.5 rounded-full" style={{ background: f.c, outline: `1.5px solid ${t.surface}` }} />
             {f.name}
           </button>
         ))}
@@ -222,15 +232,15 @@ export function SlushRushGame() {
             onStart={() => setHold(true)}
             onEnd={() => setHold(false)}
             className="min-h-11 rounded-full border-2 px-4 text-sm font-bold transition-transform active:scale-95"
-            style={{ borderColor: SR.ink, background: SR.yellow, color: SR.ink }}
+            style={{ borderColor: t.tint, background: t.tint, color: SR.ink }}
           >
             {hold ? "Pouring…" : "Hold to pour"}
           </HoldButton>
           <button
             type="button"
             onClick={serve}
-            className="min-h-11 rounded-full px-4 text-sm font-bold text-white transition-transform active:scale-95"
-            style={{ background: SR.red }}
+            className="min-h-11 rounded-full px-4 text-sm font-bold transition-transform active:scale-95"
+            style={{ background: t.accent, color: t.accentInk }}
           >
             Serve
           </button>
@@ -241,10 +251,13 @@ export function SlushRushGame() {
 }
 
 /* ---------- Rapid Slush: hold, release on the line, beat the belt ---------- */
-const RS = { bg: "#fff6e5", ink: "#4a0e33", pink: "#ff4d8d", blue: "#3a86ff", lime: "#a7f432" };
+// the slush keeps its colours; everything around it wears the site palette
+const SLUSH = { pink: "#ff4d8d", blue: "#3a86ff", lime: "#a7f432", sun: "#ffbe0b", line: "#22c55e" };
 const TARGETS = [0.62, 0.8, 0.5, 0.72, 0.9, 0.56];
 
 export function RapidSlushGame() {
+  const t = useGameTokens();
+  const RS = { bg: t.surface, ink: t.ink };
   const ref = useRef<HTMLDivElement>(null);
   const [cup, setCup] = useState(0);
   const [fill, setFill] = useState(0);
@@ -319,14 +332,14 @@ export function RapidSlushGame() {
   });
 
   const level = Math.min(1, fill);
-  const colA = cup % 2 ? RS.blue : RS.pink;
+  const colA = cup % 2 ? SLUSH.blue : SLUSH.pink;
   return (
     <div ref={ref} {...bind} className="relative select-none" style={{ background: RS.bg, color: RS.ink }}>
-      <Toast msg={msg} color={RS.ink} />
+      <Toast msg={msg} color={t.accent} text={t.accentInk} />
       <svg viewBox="0 0 400 250" className="block w-full" aria-hidden>
         {/* bubbles */}
         {[40, 90, 320, 360].map((x, k) => (
-          <circle key={x} cx={x} cy={50 + k * 30} r={8 + k * 3} fill={[RS.blue, RS.lime, RS.pink, "#ffbe0b"][k]} opacity=".55" />
+          <circle key={x} cx={x} cy={50 + k * 30} r={8 + k * 3} fill={[t.accent, t.accent2, t.tint, t.accent2][k]} opacity=".35" />
         ))}
         {/* machine nozzle */}
         <rect x="160" y="0" width="80" height="44" rx="10" fill={RS.ink} />
@@ -343,11 +356,11 @@ export function RapidSlushGame() {
             <path d="M168 110 L232 110 L224 206 L176 206 Z" />
           </clipPath>
           <g clipPath={`url(#rs-cup-${cup})`}>
-            <rect x="160" y="110" width="80" height="96" fill="#fff" />
+            <rect x="160" y="110" width="80" height="96" fill={t.tint} />
             <rect x="160" y={206 - 96 * level} width="80" height={96 * level + 2} fill={colA} />
-            <rect x="160" y={206 - 96 * Math.min(level, 0.45)} width="80" height={96 * Math.min(level, 0.45) + 2} fill={cup % 2 ? RS.lime : "#ffbe0b"} opacity=".85" />
+            <rect x="160" y={206 - 96 * Math.min(level, 0.45)} width="80" height={96 * Math.min(level, 0.45) + 2} fill={cup % 2 ? SLUSH.lime : SLUSH.sun} opacity=".85" />
           </g>
-          <line x1="160" x2="240" y1={206 - 96 * target} y2={206 - 96 * target} stroke={RS.lime} strokeWidth="3" strokeDasharray="6 4" />
+          <line x1="160" x2="240" y1={206 - 96 * target} y2={206 - 96 * target} stroke={SLUSH.line} strokeWidth="3" strokeDasharray="6 4" />
           <path d="M168 110 L232 110 L224 206 L176 206 Z" fill="none" stroke={RS.ink} strokeWidth="3" strokeLinejoin="round" />
           {/* face */}
           <circle cx="190" cy="180" r="2.5" fill={RS.ink} />
@@ -361,7 +374,7 @@ export function RapidSlushGame() {
           x2="400"
           y1="217"
           y2="217"
-          stroke={RS.pink}
+          stroke={t.accent}
           strokeWidth="3"
           strokeDasharray="14 10"
           initial={{ strokeDashoffset: 0 }}
@@ -374,7 +387,7 @@ export function RapidSlushGame() {
         <text x="20" y="30" fontSize="11" fontFamily="monospace" fill={RS.ink}>
           LEVEL {1 + Math.floor(cup / 6)} / 130
         </text>
-        <text x="380" y="30" textAnchor="end" fontSize="22" fontWeight="800" fill={RS.pink} fontFamily="sans-serif">
+        <text x="380" y="30" textAnchor="end" fontSize="22" fontWeight="800" fill={t.accent} fontFamily="sans-serif">
           {score}
         </text>
         {combo > 1 && (
@@ -383,14 +396,14 @@ export function RapidSlushGame() {
           </text>
         )}
       </svg>
-      <div className="flex items-center gap-3 border-t-[3px] p-3" style={{ borderColor: RS.ink }}>
+      <div className="flex items-center gap-3 border-t border-line p-3">
         <span className="text-xs font-semibold opacity-80">Let go on the green line</span>
         <HoldButton
           label="Hold to fill, release on the line"
           onStart={() => !leaving && setHold(true)}
           onEnd={release}
-          className="ml-auto min-h-11 rounded-full px-5 text-sm font-bold text-white transition-transform active:scale-95"
-          style={{ background: RS.pink }}
+          className="ml-auto min-h-11 rounded-full px-5 text-sm font-bold transition-transform active:scale-95"
+          style={{ background: t.accent, color: t.accentInk }}
         >
           {hold ? "Filling…" : "Hold to fill"}
         </HoldButton>

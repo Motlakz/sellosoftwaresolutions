@@ -2,7 +2,11 @@
 import {
   siAnthropic,
   siClaude,
+  siAppstore,
   siClerk,
+  siCloudflare,
+  siGoogleplay,
+  siGooglecloud,
   siDocker,
   siDrizzle,
   siExpo,
@@ -61,6 +65,10 @@ const MAP: Record<string, BrandMark> = {
   Zustand: img("zustand.png", "Zustand"),
   WatermelonDB: img("watermelondb.png", "WatermelonDB"),
   // simple-icons
+  Cloudflare: siCloudflare,
+  "Google Play API": siGoogleplay,
+  "App Store Connect API": siAppstore,
+  "Google APIs": siGooglecloud,
   "Vercel Cron": siVercel,
   Whisper: siOpenai,
   LiveChat: siLivechat,
